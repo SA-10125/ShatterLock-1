@@ -1070,9 +1070,9 @@ void getfullplaintext(int *keystream, int len_of_key, int seed, char *plaintext_
 
     char encrypted_packets[numpackets][26];
     
-    getpackets(numpacks,packetpaths,encrypted_packets); 
+    getpackets(numpackets,packetpaths,encrypted_packets); 
 
-    char packets[numpacks][26];
+    char packets[numpackets][26];
     int hillkey[26][26];
     //makehillkey(seed,hillkey);
     //hill_decrypt(numpacks,encrypted_packets,hillkey,packets);

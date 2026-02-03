@@ -50,6 +50,7 @@ https://marketplace.visualstudio.com/items?itemName=formulahendry.code-runner
 https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools
 ##### 2. You can alternatively run 
 ```bash
+cd stable
 gcc -E repo-hn.c
 gcc -C repo-hn.c -lm
 ./a.out

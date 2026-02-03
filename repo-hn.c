@@ -708,6 +708,17 @@ void write_metadata_packet(int numpacks, int *key_given, int len_of_key_given, i
         temp[k]=onlyletters[rand()%26];
     }
     temp[25]='\0';
+
+    //there are some packets that contain characters outside a-z which will be a problem for hill cipher
+    //so for now, im just going to replace all of those with q
+    for(int i=0;i<25;i++){
+        if (97>temp[i] || temp[i]>122){
+            if(temp[i]!='\0'){
+                temp[i]='q';
+            }
+        }
+    }
+
     writetofile(packetpath,temp); //writing
 }
 
@@ -794,7 +805,7 @@ void handle_encryption_tasks(char *plaintext, int *key_given, int len_of_key_giv
     namejunk(junkpaths,numjunk,junkkeystream,junkkeylen); //doenst need to be reproducible, but shouldnt overwrite actual packets.
 
     getpaths(packetpaths,packetnames,numpacks,seed_passed);
-
+    
     writepacketsintofiles(packetpaths,numpacks,packets,junkpaths,numjunk,junk,key_given,len_of_key_given);
 
     printf("Encrypted and Saved.",seed_passed);
